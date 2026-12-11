@@ -7,9 +7,10 @@ import { motion } from 'framer-motion';
 interface ZodiacModalProps {
     sign: ZodiacSign;
     onClose: () => void;
+    onGoHome?: () => void;
 }
 
-const ZodiacModal: React.FC<ZodiacModalProps> = ({ sign, onClose }) => {
+const ZodiacModal: React.FC<ZodiacModalProps> = ({ sign, onClose, onGoHome }) => {
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6">
             {/* Backdrop */}
@@ -130,10 +131,15 @@ const ZodiacModal: React.FC<ZodiacModalProps> = ({ sign, onClose }) => {
                 {/* Footer info in Modal */}
                 <div className="mt-12 pt-8 border-t border-white/5 flex justify-between items-center text-[10px] uppercase tracking-[0.2em] text-white/20 font-bold">
                     <span className="flex items-center gap-2">
-                        <span className="relative inline-flex items-center justify-center px-4 py-2 opacity-70">
+                        <button
+                            type="button"
+                            onClick={onGoHome ?? onClose}
+                            aria-label="Volver a la página de inicio"
+                            className="relative inline-flex items-center justify-center px-4 py-2 opacity-70 hover:opacity-100 hover:scale-105 transition-all cursor-pointer focus:outline-none"
+                        >
                             <div className="absolute inset-0 bg-gradient-radial from-white/80 via-white/30 to-transparent blur-sm rounded-[100%]" />
                             <img src="/images/specklogo.png" alt="Speck" className="relative z-10 h-[1.3em] w-auto" />
-                        </span>
+                        </button>
                         - Soluciones para la piscina
                     </span>
                     <span>Ref: {sign.id}-2027-H2O</span>

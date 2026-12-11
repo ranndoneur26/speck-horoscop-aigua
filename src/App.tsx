@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import LandingScreen from './components/LandingScreen';
 import ZodiacGrid from './components/ZodiacGrid';
 import ZodiacModal from './components/ZodiacModal';
+import WaterDropletsBackground from './components/WaterDropletsBackground';
 import { signs, ZodiacSign } from './data/signs';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -13,6 +14,12 @@ const App: React.FC = () => {
         setShowLanding(false);
     };
 
+    const handleGoHome = () => {
+        setSelectedSign(null);
+        setShowLanding(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
     const handleOpenModal = (sign: ZodiacSign) => {
         setSelectedSign(sign);
     };
@@ -22,7 +29,8 @@ const App: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#1a2a62] text-white selection:bg-cyan-500/30">
+        <div className="relative min-h-screen bg-[#1a2a62] text-white selection:bg-cyan-500/30">
+            <WaterDropletsBackground />
             <AnimatePresence mode="wait">
                 {showLanding ? (
                     <motion.div
@@ -30,6 +38,7 @@ const App: React.FC = () => {
                         initial={{ opacity: 1 }}
                         exit={{ opacity: 0, y: -20 }}
                         transition={{ duration: 0.8, ease: "easeInOut" }}
+                        className="relative z-10"
                     >
                         <LandingScreen onEnter={handleEnter} />
                     </motion.div>
@@ -39,7 +48,7 @@ const App: React.FC = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.8 }}
-                        className="relative min-h-screen overflow-hidden"
+                        className="relative z-10 min-h-screen overflow-hidden"
                     >
                         {/* Background Blobs for that futurist ocean look */}
                         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-cyan-600/10 rounded-full blur-[120px] pointer-events-none" />
@@ -51,10 +60,15 @@ const App: React.FC = () => {
                                     50º Aniversario 2027
                                 </span>
                                 <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-none text-white drop-shadow-lg flex items-center justify-center lg:justify-start gap-4 flex-wrap">
-                                    <span className="relative flex items-center justify-center px-4 py-2 shrink-0">
+                                    <button
+                                        type="button"
+                                        onClick={handleGoHome}
+                                        aria-label="Volver a la página de inicio"
+                                        className="relative flex items-center justify-center px-4 py-2 shrink-0 cursor-pointer hover:scale-105 transition-transform focus:outline-none"
+                                    >
                                         <div className="absolute inset-0 bg-gradient-radial from-white/80 via-white/30 to-transparent blur-md rounded-[100%]" />
                                         <img src="/images/specklogo.png" alt="Speck" className="relative z-10 h-[0.8em] w-auto" />
-                                    </span>
+                                    </button>
                                     <span className="text-cyan-300 hidden md:inline text-3xl">—</span>
                                     <span className="text-5xl md:text-7xl whitespace-nowrap">El horóscopo del agua</span>
                                 </h1>
@@ -75,10 +89,15 @@ const App: React.FC = () => {
 
                         <footer className="relative z-10 py-12 px-6 max-w-6xl mx-auto mt-12 border-t border-white/10 text-center">
                             <p className="text-slate-400 text-sm flex items-center justify-center flex-wrap gap-2">
-                                <span className="relative inline-flex items-center justify-center px-4 py-2 opacity-80 hover:opacity-100 transition-opacity">
+                                <button
+                                    type="button"
+                                    onClick={handleGoHome}
+                                    aria-label="Volver a la página de inicio"
+                                    className="relative inline-flex items-center justify-center px-4 py-2 opacity-80 hover:opacity-100 hover:scale-105 transition-all cursor-pointer focus:outline-none"
+                                >
                                     <div className="absolute inset-0 bg-gradient-radial from-white/70 via-white/20 to-transparent blur-sm rounded-[100%]" />
                                     <img src="/images/specklogo.png" alt="Speck" className="relative z-10 h-[1em] w-auto" />
-                                </span>
+                                </button>
                                 Speck Española, &copy; 2027 - Todos los derechos reservados
                             </p>
                             <p className="text-slate-500 text-[10px] mt-2 uppercase tracking-widest">
@@ -88,7 +107,7 @@ const App: React.FC = () => {
 
                         <AnimatePresence>
                             {selectedSign && (
-                                <ZodiacModal sign={selectedSign} onClose={handleCloseModal} />
+                                <ZodiacModal sign={selectedSign} onClose={handleCloseModal} onGoHome={handleGoHome} />
                             )}
                         </AnimatePresence>
                     </motion.main>

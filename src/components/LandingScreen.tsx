@@ -16,7 +16,7 @@ const LandingScreen: React.FC<LandingScreenProps> = ({ onEnter }) => {
                 className="absolute inset-0 bg-center bg-cover transition-transform duration-[2000ms] group-hover:scale-105"
                 style={{
                     backgroundImage: 'url("/images/landing-hero.jpg")',
-                    backgroundColor: '#0a1a3a' // Fallback dark blue
+                    backgroundColor: 'rgba(10, 26, 58, 0.45)' // Subtle tint letting droplets show through
                 }}
                 aria-label="SPECK - Horóscopo del Agua 2027"
             />
