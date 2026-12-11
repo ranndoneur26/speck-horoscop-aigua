@@ -1,6 +1,7 @@
 import React from 'react';
 import { signs, ZodiacSign } from '../data/signs';
 import ZodiacIcon from './ZodiacIcon';
+import { formatBaduBold } from '../utils/formatText';
 import { motion } from 'framer-motion';
 
 interface ZodiacModalProps {
@@ -49,7 +50,7 @@ const ZodiacModal: React.FC<ZodiacModalProps> = ({ sign, onClose }) => {
                                 <div className="flex flex-col">
                                     <p className="text-white/40 text-[10px] font-mono mb-1">0{(signs.findIndex(s => s.id === sign.id) + 1).toString().slice(-2)} / 12</p>
                                     <p className="text-cyan-400 font-bold tracking-widest text-xs uppercase">{sign.fechas}</p>
-                                    <p className="text-slate-400 italic text-sm mt-2">"{sign.subtitulo}"</p>
+                                    <p className="text-slate-400 italic text-sm mt-2">"{formatBaduBold(sign.subtitulo)}"</p>
                                 </div>
                             </div>
                         </div>
@@ -57,14 +58,14 @@ const ZodiacModal: React.FC<ZodiacModalProps> = ({ sign, onClose }) => {
                         <section>
                             <h3 className="text-xs uppercase tracking-[0.3em] text-cyan-400/60 font-bold mb-4">Predicción 2027</h3>
                             <p className="text-lg md:text-xl text-slate-100 leading-relaxed font-light">
-                                {sign.prediccion}
+                                {formatBaduBold(sign.prediccion, 'font-bold text-white')}
                             </p>
                         </section>
 
                         <section className="opacity-80">
                             <h4 className="text-[10px] uppercase tracking-[0.2em] text-cyan-400 font-bold mb-2">Recomendación de Equipamiento</h4>
                             <p className="text-xs text-slate-300 font-medium">
-                                {sign.recomendacion}
+                                {formatBaduBold(sign.recomendacion, 'font-bold text-white')}
                             </p>
                         </section>
 
@@ -76,7 +77,7 @@ const ZodiacModal: React.FC<ZodiacModalProps> = ({ sign, onClose }) => {
                                 Nota de Eficiencia
                             </h4>
                             <p className="text-sm text-slate-300 leading-relaxed italic">
-                                "{sign.conciencia}"
+                                "{formatBaduBold(sign.conciencia, 'font-bold text-white')}"
                             </p>
                         </section>
 
@@ -88,23 +89,19 @@ const ZodiacModal: React.FC<ZodiacModalProps> = ({ sign, onClose }) => {
                                 Consejo para instalaciones deportivas
                             </h4>
                             <p className="text-sm text-slate-200 leading-relaxed">
-                                "{sign.consejo}"
+                                "{formatBaduBold(sign.consejo, 'font-bold text-white')}"
                             </p>
                         </section>
                     </div>
 
                     {/* Right Column: Product Info */}
                     <div className="space-y-8">
-                        <div className="relative aspect-square w-full rounded-[2rem] overflow-hidden bg-black/40 group border border-white/5">
-                            {/* Product Image Placeholder */}
-                            <div
-                                className="absolute inset-0 bg-center bg-contain bg-no-repeat transition-transform duration-700 group-hover:scale-105"
-                                style={{
-                                    backgroundImage: `url("${sign.imageUrl}")`,
-                                    backgroundColor: '#000'
-                                }}
+                        <div className="relative aspect-square w-full rounded-[2rem] overflow-hidden bg-white group border border-white/10 shadow-xl">
+                            <img
+                                src={sign.imageUrl}
+                                alt={sign.productName}
+                                className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
                         </div>
 
                         <a
@@ -114,8 +111,8 @@ const ZodiacModal: React.FC<ZodiacModalProps> = ({ sign, onClose }) => {
                             className="flex items-center justify-between p-6 bg-white/5 border border-white/10 hover:border-cyan-400/40 hover:bg-white/10 rounded-3xl gap-4 transition-all group"
                         >
                             <div className="min-w-0">
-                                <h5 className="text-base font-bold text-white mb-1 group-hover:text-cyan-300 transition-colors">
-                                    {sign.productName}
+                                <h5 className="text-base font-medium text-white mb-1 group-hover:text-cyan-300 transition-colors">
+                                    {formatBaduBold(sign.productName, 'font-extrabold')}
                                 </h5>
                                 <p className="text-xs text-cyan-400/90 break-all underline underline-offset-4 decoration-cyan-400/40 group-hover:text-cyan-300">
                                     {sign.productUrl}
@@ -133,9 +130,9 @@ const ZodiacModal: React.FC<ZodiacModalProps> = ({ sign, onClose }) => {
                 {/* Footer info in Modal */}
                 <div className="mt-12 pt-8 border-t border-white/5 flex justify-between items-center text-[10px] uppercase tracking-[0.2em] text-white/20 font-bold">
                     <span className="flex items-center gap-2">
-                        <span className="relative inline-flex items-center justify-center px-3 py-1.5 opacity-70">
+                        <span className="relative inline-flex items-center justify-center px-4 py-2 opacity-70">
                             <div className="absolute inset-0 bg-gradient-radial from-white/80 via-white/30 to-transparent blur-sm rounded-[100%]" />
-                            <img src="/images/specklogo.png" alt="Speck" className="relative z-10 h-[1em] w-auto" />
+                            <img src="/images/specklogo.png" alt="Speck" className="relative z-10 h-[1.3em] w-auto" />
                         </span>
                         - Water Solutions
                     </span>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ZodiacSign } from '../data/signs';
 import ZodiacIcon from './ZodiacIcon';
+import { formatBaduBold } from '../utils/formatText';
 import { motion } from 'framer-motion';
 
 interface ZodiacCardProps {
@@ -32,7 +33,7 @@ const ZodiacCard: React.FC<ZodiacCardProps> = ({ sign, onClick }) => {
             </p>
 
             <p className="text-slate-300 text-sm leading-relaxed max-w-[200px]">
-                {sign.subtitulo}
+                {formatBaduBold(sign.subtitulo)}
             </p>
 
             <div className="mt-8 flex items-center gap-2 text-xs font-bold uppercase tracking-tighter text-white/40 group-hover:text-cyan-300 transition-colors">
