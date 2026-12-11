@@ -1,7 +1,6 @@
 import React from 'react';
 import { signs, ZodiacSign } from '../data/signs';
 import ZodiacIcon from './ZodiacIcon';
-import QRCodeMock from './QRCodeMock';
 import { motion } from 'framer-motion';
 
 interface ZodiacModalProps {
@@ -108,15 +107,26 @@ const ZodiacModal: React.FC<ZodiacModalProps> = ({ sign, onClose }) => {
                             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
                         </div>
 
-                        <div className="flex items-center justify-between p-6 bg-white/5 border border-white/10 rounded-3xl gap-6">
-                            <div className="max-w-[150px]">
-                                <h5 className="text-sm font-bold mb-2">Acceso Premium</h5>
-                                <p className="text-[10px] text-slate-400 leading-normal uppercase tracking-tighter">
-                                    Escanea para ver la ficha técnica completa y manuales de instalación.
+                        <a
+                            href={sign.productUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-between p-6 bg-white/5 border border-white/10 hover:border-cyan-400/40 hover:bg-white/10 rounded-3xl gap-4 transition-all group"
+                        >
+                            <div className="min-w-0">
+                                <h5 className="text-base font-bold text-white mb-1 group-hover:text-cyan-300 transition-colors">
+                                    {sign.productName}
+                                </h5>
+                                <p className="text-xs text-cyan-400/90 break-all underline underline-offset-4 decoration-cyan-400/40 group-hover:text-cyan-300">
+                                    {sign.productUrl}
                                 </p>
                             </div>
-                            <QRCodeMock />
-                        </div>
+                            <div className="shrink-0 p-3 rounded-2xl bg-cyan-500/10 border border-cyan-400/20 text-cyan-400 group-hover:bg-cyan-500/20 group-hover:text-cyan-300 transition-colors">
+                                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                                </svg>
+                            </div>
+                        </a>
                     </div>
                 </div>
 
