@@ -75,12 +75,11 @@ const App: React.FC = () => {
 
                         <footer className="relative z-10 py-12 px-6 max-w-6xl mx-auto mt-12 border-t border-white/10 text-center">
                             <p className="text-slate-400 text-sm flex items-center justify-center flex-wrap gap-2">
-                                &copy; 2027
                                 <span className="relative inline-flex items-center justify-center px-4 py-2 opacity-80 hover:opacity-100 transition-opacity">
                                     <div className="absolute inset-0 bg-gradient-radial from-white/70 via-white/20 to-transparent blur-sm rounded-[100%]" />
                                     <img src="/images/specklogo.png" alt="Speck" className="relative z-10 h-[1em] w-auto" />
                                 </span>
-                                Ibérica. Todos los derechos reservados.
+                                Speck Española, &copy; 2027 - Todos los derechos reservados
                             </p>
                             <p className="text-slate-500 text-[10px] mt-2 uppercase tracking-widest">
                                 Diseño Premium para un futuro sostenible

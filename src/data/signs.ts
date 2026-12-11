@@ -88,8 +88,8 @@ export const signs: ZodiacSign[] = [
         conciencia: 'La precisión de Virgo es ideal para realizar auditorías de agua. Ajustar exactamente las velocidades de filtración de la bomba no solo reduce el consumo eléctrico hasta un 88%, sino que alarga la vida útil de todos los materiales.',
         consejo: 'En septiembre comienza la nueva temporada de cursillos de natación. Es el momento ideal para realizar una revisión milimétrica de los filtros y de las bombas de recirculación antes de recibir a los nuevos abonados, asegurando que todo funcione con precisión y sin averías.',
         imageUrl: '/images/pumps/virgo.jpg',
-        productName: 'Badu® Eco Flex',
-        productUrl: 'https://speck-bombas.com/catalogo/badu-eco-flex/'
+        productName: 'Badu® EV Prime',
+        productUrl: 'https://speck-bombas.com/catalogo/badu-ev-prime/'
     },
     {
         id: 'libra',
@@ -140,7 +140,7 @@ export const signs: ZodiacSign[] = [
         conciencia: 'Sostenibilidad significa durabilidad. Fabricar equipos resistentes que duran décadas reduce la generación de residuos y la necesidad de fabricar nuevos recambios, apoyando directamente la economía circular.',
         consejo: 'Enero es el mes ideal para planificar inversiones estructurales. Si eres el gestor de una piscina municipal o de un club deportivo, aprovecha el inicio de año para hacer una auditoría técnica de la sala de máquinas y programar la sustitución de bombas antiguas por modelos más sostenibles.',
         imageUrl: '/images/pumps/capricornio.jpg',
-        productName: 'Badu® Top ES',
+        productName: 'Badu® Top ES II',
         productUrl: 'http://speck-bombas.com/catalogo/badu-top-es-ii/'
     },
     {
@@ -153,7 +153,7 @@ export const signs: ZodiacSign[] = [
         conciencia: 'Apuesta por tecnologías ecológicas y un diseño sostenible. Acuario se inspira en la protección de los recursos del mañana utilizando motores de alta eficiencia energética que protegen los acuíferos y el medio ambiente.',
         consejo: 'Febrero es el mes perfecto para la innovación. Si gestionas un centro de bienestar, apuesta por la instalación de equipos inteligentes que te permitan controlar y monitorizar los consumos de tus bombas desde una aplicación centralizada, mejorando tu huella ecológica.',
         imageUrl: '/images/pumps/acuario.jpg',
-        productName: 'Badu® Eco VISION',
+        productName: 'Badu® Prime Neo Vs',
         productUrl: 'https://speck-bombas.com/catalogo/badu-prime-neo-vs/'
     },
     {

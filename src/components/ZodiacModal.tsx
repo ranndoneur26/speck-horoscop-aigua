@@ -134,7 +134,7 @@ const ZodiacModal: React.FC<ZodiacModalProps> = ({ sign, onClose }) => {
                             <div className="absolute inset-0 bg-gradient-radial from-white/80 via-white/30 to-transparent blur-sm rounded-[100%]" />
                             <img src="/images/specklogo.png" alt="Speck" className="relative z-10 h-[1.3em] w-auto" />
                         </span>
-                        - Water Solutions
+                        - Soluciones para la piscina
                     </span>
                     <span>Ref: {sign.id}-2027-H2O</span>
                 </div>
